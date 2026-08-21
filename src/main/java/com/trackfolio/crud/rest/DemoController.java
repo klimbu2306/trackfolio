@@ -1,8 +1,11 @@
 package com.trackfolio.crud.rest;
 import com.trackfolio.crud.entity.Asset;
+import com.trackfolio.crud.entity.Holding;
 import com.trackfolio.crud.entity.Portfolio;
+
 import com.trackfolio.crud.services.PortfolioService;
 import com.trackfolio.crud.services.AssetService;
+import com.trackfolio.crud.services.HoldingService;
 
 import tools.jackson.databind.ser.jdk.JDKArraySerializers.LongArraySerializer;
 
@@ -23,11 +26,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class DemoController {
     private final PortfolioService portfolioService;
     private final AssetService assetService;
+    private final HoldingService holdingService;
 
     @Autowired
-    public DemoController(PortfolioService portfolioService, AssetService assetService) {
+    public DemoController(PortfolioService portfolioService, AssetService assetService, HoldingService holdingService) {
         this.portfolioService = portfolioService;
         this.assetService = assetService;
+        this.holdingService = holdingService;
     }
 
     // Portfolio CRUD operations
@@ -118,4 +123,9 @@ public class DemoController {
         return "Deleted asset id - " + id;
     }
 
+    // Holding CRUD operations
+    @GetMapping("/portfolios/{id}/holdings")
+    public List<Holding> findHoldingsByPortfolioId(@PathVariable Long id) {
+        return holdingService.findByPortfolioId(id);
+    }
 }
