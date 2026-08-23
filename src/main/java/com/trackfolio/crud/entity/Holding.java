@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 
 @Entity
-public class Holdings {
+public class Holding {
     // FIELDS
     @Id
     @GeneratedValue

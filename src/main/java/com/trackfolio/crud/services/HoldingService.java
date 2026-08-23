@@ -9,6 +9,7 @@ import com.trackfolio.crud.repository.HoldingRepository;
 
 @Service
 public class HoldingService {
+    // FIELDS
     private final HoldingRepository holdingRepository;
 
     public HoldingService(HoldingRepository holdingRepository) {
@@ -29,5 +30,10 @@ public class HoldingService {
 
     public List<Holding> findByPortfolioId(Long portfolioId) {
         return holdingRepository.findByPortfolio_Id(portfolioId);
+    }
+
+    public static Holding findByPortfolio_IdAndAsset_Id(Long id, Long id2) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'findByPortfolio_IdAndAsset_Id'");
     }
 }

@@ -2,10 +2,12 @@ package com.trackfolio.crud.rest;
 import com.trackfolio.crud.entity.Asset;
 import com.trackfolio.crud.entity.Holding;
 import com.trackfolio.crud.entity.Portfolio;
+import com.trackfolio.crud.entity.Transaction;
 
 import com.trackfolio.crud.services.PortfolioService;
 import com.trackfolio.crud.services.AssetService;
 import com.trackfolio.crud.services.HoldingService;
+import com.trackfolio.crud.services.TransactionService;
 
 import tools.jackson.databind.ser.jdk.JDKArraySerializers.LongArraySerializer;
 
@@ -27,12 +29,14 @@ public class DemoController {
     private final PortfolioService portfolioService;
     private final AssetService assetService;
     private final HoldingService holdingService;
-
+    private final TransactionService transactionService;
+    
     @Autowired
-    public DemoController(PortfolioService portfolioService, AssetService assetService, HoldingService holdingService) {
+    public DemoController(PortfolioService portfolioService, AssetService assetService, HoldingService holdingService, TransactionService transactionService) {
         this.portfolioService = portfolioService;
         this.assetService = assetService;
         this.holdingService = holdingService;
+        this.transactionService = transactionService;
     }
 
     // Portfolio CRUD operations
@@ -127,5 +131,11 @@ public class DemoController {
     @GetMapping("/portfolios/{id}/holdings")
     public List<Holding> findHoldingsByPortfolioId(@PathVariable Long id) {
         return holdingService.findByPortfolioId(id);
+    }
+
+    // Transactions CRUD operations
+    @PostMapping("/transactions")
+    public Transaction createTransaction(@RequestBody Transaction transaction) {
+        return transactionService.createTransaction(transaction);
     }
 }

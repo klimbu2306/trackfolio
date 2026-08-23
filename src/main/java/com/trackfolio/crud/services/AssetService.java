@@ -11,7 +11,7 @@ import com.trackfolio.crud.repository.AssetRepository;
 
 @Service
 public class AssetService {
-    // import asset repo
+    // FIELDS 
     private final AssetRepository assetRepository;
 
     // constructor injection
